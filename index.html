@@ -1,108 +1,860 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171713">
-  <title>Golden Aroma — Мир ароматов</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: #f8f7f3;
-      color: #24231f;
-      font-family: Arial, sans-serif;
-    }
-    header {
-      background: #171713;
-      color: white;
-      padding: 25px 18px;
-      text-align: center;
-    }
-    .logo {
-      font-family: Georgia, serif;
-      font-size: 30px;
-      letter-spacing: 4px;
-    }
-    header p {
-      color: #d7c6a0;
-      letter-spacing: 2px;
-      font-size: 11px;
-    }
-    .hero {
-      padding: 65px 22px;
-      text-align: center;
-      background: #e9e3d7;
-    }
-    .hero h1 {
-      font-family: Georgia, serif;
-      font-size: 36px;
-      font-weight: normal;
-    }
-    .hero p { color: #625e55; line-height: 1.6; }
-    .section { padding: 30px 18px; }
-    .section h2 {
-      font-family: Georgia, serif;
-      font-weight: normal;
-      text-align: center;
-      font-size: 27px;
-    }
-    .categories {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 25px;
-    }
-    .category {
-      background: #fff;
-      padding: 30px 10px;
-      text-align: center;
-      border: 1px solid #e4dfd5;
-      font-family: Georgia, serif;
-      font-size: 21px;
-    }
-    .note {
-      text-align: center;
-      color: #777166;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    footer {
-      background: #171713;
-      color: #d7c6a0;
-      padding: 28px 15px;
-      text-align: center;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10100e">
+<meta name="description" content="Golden Aroma — коллекция изысканных парфюмерных ароматов. Люкс и селектив.">
+<title>Golden Aroma — Искусство аромата</title>
+
+<style>
+:root {
+  --bg:#10100e;
+  --panel:#191916;
+  --gold:#c5a46b;
+  --gold-light:#e2c99a;
+  --white:#f5f2eb;
+  --muted:#a19b90;
+  --line:rgba(197,164,107,.22);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+.container {width:min(1200px,90%);margin:auto}
+
+/* HEADER */
+header {
+  height:82px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(16,16,14,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(15px);
+}
+.header-inner {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo {
+  color:var(--gold);
+  font:24px Georgia,serif;
+  letter-spacing:4px;
+  white-space:nowrap;
+}
+.logo small {
+  display:block;
+  text-align:center;
+  font:9px Arial,sans-serif;
+  letter-spacing:5px;
+  color:var(--white);
+  margin-top:5px;
+}
+nav {display:flex;gap:32px}
+nav a {
+  font-size:12px;
+  color:#d5d0c6;
+  transition:.2s;
+}
+nav a:hover {color:var(--gold)}
+.cart-button {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:12px 19px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.cart-button:hover {
+  background:var(--gold);
+  color:var(--bg);
+}
+
+/* HERO */
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+  linear-gradient(90deg,#10100e 5%,#10100eea 42%,#10100e35 100%),
+  url("https://images.unsplash.com/photo-1594035910387-fea47794261f?w=1800&q=85")
+  center/cover no-repeat;
+}
+.hero-content {max-width:620px;padding:90px 0}
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+}
+.hero h1 {
+  font:normal clamp(48px,7vw,82px)/1.08 Georgia,serif;
+  margin:28px 0;
+}
+.hero h1 span {color:var(--gold)}
+.hero p {
+  color:#c2bdb2;
+  max-width:440px;
+  line-height:1.9;
+  font-size:14px;
+}
+.primary-button {
+  display:inline-block;
+  margin-top:28px;
+  padding:17px 30px;
+  background:var(--gold);
+  color:#15140f;
+  border:1px solid var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  transition:.25s;
+}
+.primary-button:hover {
+  background:transparent;
+  color:var(--gold);
+}
+.hero-bottom {
+  position:absolute;
+  bottom:28px;
+  left:5%;
+  color:#b5a68c;
+  font-size:10px;
+  letter-spacing:3px;
+}
+
+/* SECTIONS */
+section {scroll-margin-top:90px}
+.section {padding:95px 0}
+.section-title {text-align:center;margin-bottom:48px}
+.section-title h2 {
+  font:normal clamp(30px,4vw,43px) Georgia,serif;
+  margin:17px 0;
+}
+.section-title p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* COLLECTIONS */
+.collections {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.collection {
+  min-height:380px;
+  padding:38px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background-size:cover;
+  background-position:center;
+}
+.collection:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#10100ef5,#10100e00 90%);
+  transition:.3s;
+}
+.collection:hover:before {
+  background:linear-gradient(0deg,#10100ef5,#10100e55);
+}
+.collection > * {position:relative}
+.collection.luxury {
+  background-image:url("https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=1000&q=85");
+}
+.collection.selective {
+  background-image:url("https://images.unsplash.com/photo-1541643600914-78b084683601?w=1000&q=85");
+}
+.collection h3 {
+  font:normal 37px Georgia,serif;
+  margin:12px 0;
+}
+.collection p {
+  color:#d0c9bd;
+  font-size:12px;
+}
+.collection a {
+  margin-top:17px;
+  color:var(--gold-light);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+/* CATALOG */
+.catalog {background:#151512}
+.filters {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:30px;
+}
+.filter {
+  background:transparent;
+  border:1px solid var(--line);
+  color:#c7c0b4;
+  padding:12px 20px;
+  font-size:11px;
+}
+.filter.active,.filter:hover {
+  background:var(--gold);
+  color:#17150f;
+  border-color:var(--gold);
+}
+.search {
+  display:block;
+  width:min(440px,100%);
+  margin:0 auto 35px;
+  padding:15px 18px;
+  background:#20201c;
+  border:1px solid var(--line);
+  color:white;
+  outline:none;
+}
+.search:focus {border-color:var(--gold)}
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.product {
+  background:#1c1c18;
+  border:1px solid #ffffff0d;
+  padding-bottom:19px;
+  min-width:0;
+}
+.product-image {
+  height:245px;
+  overflow:hidden;
+  background:#26241f;
+  position:relative;
+}
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .5s;
+}
+.product:hover img {transform:scale(1.06)}
+.product-tag {
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#171611dc;
+  color:var(--gold);
+  font-size:9px;
+  padding:8px 10px;
+  letter-spacing:1px;
+}
+.product-info {padding:18px}
+.product-info h3 {
+  font:normal 20px Georgia,serif;
+  margin:0 0 9px;
+}
+.product-category {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.product-info select {
+  display:block;
+  width:100%;
+  margin:17px 0 12px;
+  padding:11px;
+  background:#11110f;
+  color:var(--white);
+  border:1px solid var(--line);
+}
+.product-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.product-price {
+  color:var(--gold-light);
+  font:20px Georgia,serif;
+}
+.add-button {
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  padding:10px 12px;
+  font-size:10px;
+}
+.add-button:hover {
+  background:var(--gold);
+  color:#111;
+}
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:45px 10px;
+  color:var(--muted);
+}
+
+/* BENEFITS */
+.benefits {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.benefit {
+  padding:40px 15px;
+  text-align:center;
+}
+.benefit strong {
+  display:block;
+  font:normal 23px Georgia,serif;
+  color:var(--gold);
+  margin-bottom:12px;
+}
+.benefit span {font-size:11px;color:var(--muted)}
+
+/* ABOUT */
+.about {
+  max-width:720px;
+  margin:auto;
+  text-align:center;
+}
+.about h2 {
+  font:normal 40px Georgia,serif;
+  margin:22px 0;
+}
+.about p {
+  color:#b7b0a4;
+  font-size:14px;
+  line-height:2;
+}
+
+/* FOOTER */
+footer {
+  padding:55px 0 25px;
+  border-top:1px solid var(--line);
+  text-align:center;
+}
+footer .logo {display:inline-block;margin-bottom:22px}
+footer p {color:var(--muted);font-size:11px;line-height:2}
+
+/* CART DRAWER */
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#000b;
+}
+.overlay.show {display:block}
+.drawer {
+  position:absolute;
+  right:0;
+  top:0;
+  width:min(430px,100%);
+  height:100%;
+  overflow:auto;
+  padding:28px;
+  background:#191916;
+  border-left:1px solid var(--line);
+}
+.drawer-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding-bottom:20px;
+}
+.drawer-head h2 {
+  font:normal 27px Georgia,serif;
+}
+.close {
+  background:none;
+  border:0;
+  color:var(--gold);
+  font-size:26px;
+}
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.cart-item small {display:block;color:var(--muted);margin-top:7px}
+.remove {
+  background:none;
+  color:#c79b75;
+  border:0;
+  font-size:12px;
+}
+.cart-total {
+  display:flex;
+  justify-content:space-between;
+  padding:24px 0;
+  font:20px Georgia,serif;
+}
+.checkout {
+  width:100%;
+  padding:17px;
+  background:var(--gold);
+  color:#15140f;
+  border:0;
+  letter-spacing:1px;
+}
+.checkout:disabled {opacity:.4;cursor:not-allowed}
+.drawer-note {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:15px;
+}
+
+/* MOBILE */
+@media(max-width:850px) {
+  nav {gap:14px}
+  .products {grid-template-columns:repeat(2,1fr)}
+  .product-image {height:210px}
+}
+@media(max-width:600px) {
+  header {height:72px}
+  .container {width:92%}
+  .logo {font-size:19px;letter-spacing:3px}
+  nav {display:none}
+  .cart-button {padding:10px 12px;font-size:10px}
+  .hero {min-height:570px;background-position:60% center}
+  .hero-content {padding:65px 0}
+  .hero h1 {font-size:51px}
+  .hero p {font-size:13px}
+  .section {padding:70px 0}
+  .collections {grid-template-columns:1fr}
+  .collection {min-height:310px;padding:25px}
+  .products {gap:10px}
+  .product-image {height:165px}
+  .product-info {padding:12px}
+  .product-info h3 {font-size:17px}
+  .product-price {font-size:17px}
+  .add-button {font-size:9px;padding:9px 7px}
+  .benefits {grid-template-columns:1fr}
+  .benefit {padding:25px}
+  .about h2 {font-size:32px}
+}
+</style>
 </head>
+
 <body>
-  <header>
+
+<header>
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      GOLDEN AROMA
+      <small>PARFUMS</small>
+    </a>
+
+    <nav>
+      <a href="#">Главная</a>
+      <a href="#collections">Коллекции</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О бренде</a>
+    </nav>
+
+    <button class="cart-button" onclick="openCart()">
+      КОРЗИНА (<span id="cartCount">0</span>)
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">GOLDEN AROMA · PARFUMS</div>
+      <h1>Искусство<br>быть <span>собой</span></h1>
+      <p>
+        Аромат — это больше, чем просто запах.
+        Это настроение, характер и впечатление,
+        которое остаётся с вами.
+      </p>
+      <a href="#collections" class="primary-button">
+        ОТКРЫТЬ КОЛЛЕКЦИЮ →
+      </a>
+    </div>
+  </div>
+  <div class="hero-bottom">DISCOVER YOUR SIGNATURE SCENT</div>
+</section>
+
+<section class="section" id="collections">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow">OUR COLLECTIONS</div>
+      <h2>Две стороны парфюмерии</h2>
+      <p>Откройте коллекцию, которая отражает ваш характер</p>
+    </div>
+
+    <div class="collections">
+      <article class="collection luxury">
+        <div class="eyebrow">THE CLASSICS</div>
+        <h3>Люкс</h3>
+        <p>Элегантность и узнаваемые композиции</p>
+        <a href="#catalog" onclick="setFilter('luxury')">
+          СМОТРЕТЬ ЛЮКС →
+        </a>
+      </article>
+
+      <article class="collection selective">
+        <div class="eyebrow">THE ART OF NICHE</div>
+        <h3>Селектив</h3>
+        <p>Самобытность и необычные сочетания</p>
+        <a href="#catalog" onclick="setFilter('selective')">
+          СМОТРЕТЬ СЕЛЕКТИВ →
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section catalog" id="catalog">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow">GOLDEN AROMA SELECTION</div>
+      <h2>Каталог ароматов</h2>
+      <p>Выберите композицию и подходящий объём</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter active" data-filter="all"
+        onclick="setFilter('all')">ВСЕ</button>
+      <button class="filter" data-filter="luxury"
+        onclick="setFilter('luxury')">ЛЮКС</button>
+      <button class="filter" data-filter="selective"
+        onclick="setFilter('selective')">СЕЛЕКТИВ</button>
+    </div>
+
+    <input class="search" id="search"
+      placeholder="Найти аромат..."
+      oninput="renderProducts()">
+
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="benefit">
+    <strong>170+</strong>
+    <span>Ароматов в коллекции</span>
+  </div>
+  <div class="benefit">
+    <strong>5 объёмов</strong>
+    <span>От 10 до 50 мл</span>
+  </div>
+  <div class="benefit">
+    <strong>3 филиала</strong>
+    <span>Golden Aroma</span>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="about">
+      <div class="eyebrow">ABOUT GOLDEN AROMA</div>
+      <h2>У каждого аромата своя история</h2>
+      <p>
+        Мы верим, что парфюмерия помогает выразить
+        индивидуальность. В коллекциях Golden Aroma
+        собраны композиции для разных настроений,
+        характеров и моментов жизни.
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
     <div class="logo">GOLDEN AROMA</div>
     <p>ИСКУССТВО БЫТЬ СОБОЙ</p>
-  </header>
+    <p>© 2026 Golden Aroma. Все права защищены.</p>
+  </div>
+</footer>
 
-  <section class="hero">
-    <h1>Твой аромат. Твой характер.</h1>
-    <p>Открой для себя мир изысканных ароматов<br>Luxury и Selective</p>
-  </section>
-
-  <section class="section">
-    <h2>Коллекция ароматов</h2>
-    <div class="categories">
-      <div class="category">Люкс</div>
-      <div class="category">Селектив</div>
+<!-- CART -->
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h2>Ваша корзина</h2>
+      <button class="close" onclick="closeCart()">×</button>
     </div>
-    <p class="note">
-      Более 170 ароматов в нашей коллекции.<br>
-      Выбери свой неповторимый аромат.
-    </p>
-  </section>
 
-  <footer>
-    GOLDEN AROMA<br><br>
-    Мир ароматов начинается здесь
-  </footer>
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+      <span>Итого</span>
+      <span id="cartTotal">0 ₽</span>
+    </div>
+
+    <button class="checkout" id="checkout"
+      onclick="checkout()" disabled>
+      ОФОРМИТЬ ЗАКАЗ
+    </button>
+
+    <p class="drawer-note">
+      Сейчас корзина работает в демонстрационном режиме.
+      Подключение реального оформления заказа будет
+      выполнено через Supabase и Telegram.
+    </p>
+  </div>
+</div>
+
+<script>
+/*
+  ДЕМОНСТРАЦИОННЫЕ ТОВАРЫ.
+  Заменим их настоящим каталогом Golden Aroma
+  после сверки исходного списка.
+*/
+
+const products = [
+  {
+    id:1,
+    name:"Аромат №01",
+    category:"luxury",
+    image:"https://images.unsplash.com/photo-1594035910387-fea47794261f?w=700&q=80"
+  },
+  {
+    id:2,
+    name:"Аромат №02",
+    category:"luxury",
+    image:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=700&q=80"
+  },
+  {
+    id:3,
+    name:"Аромат №03",
+    category:"selective",
+    image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=700&q=80"
+  },
+  {
+    id:4,
+    name:"Аромат №04",
+    category:"selective",
+    image:"https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?w=700&q=80"
+  }
+];
+
+const prices = {
+  luxury: {
+    10:1200, 15:1600, 20:2100, 36:3400, 50:4700
+  },
+  selective: {
+    10:1700, 15:2500, 20:3300, 36:5000, 50:7300
+  }
+};
+
+let activeFilter = "all";
+let cart = [];
+
+function money(value) {
+  return value.toLocaleString("ru-RU") + " ₽";
+}
+
+function setFilter(filter) {
+  activeFilter = filter;
+
+  document.querySelectorAll(".filter").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.filter === filter
+    );
+  });
+
+  renderProducts();
+}
+
+function renderProducts() {
+  const query = document.getElementById("search")
+    .value.toLowerCase().trim();
+
+  const filtered = products.filter(product => {
+    const categoryMatch =
+      activeFilter === "all" ||
+      product.category === activeFilter;
+
+    const nameMatch =
+      product.name.toLowerCase().includes(query);
+
+    return categoryMatch && nameMatch;
+  });
+
+  const container = document.getElementById("products");
+
+  if (!filtered.length) {
+    container.innerHTML =
+      '<div class="empty">Ароматы не найдены</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(product => {
+    const label = product.category === "luxury"
+      ? "ЛЮКС" : "СЕЛЕКТИВ";
+
+    const volumeOptions =
+      [10,15,20,36,50].map(volume =>
+        `<option value="${volume}">${volume} мл — ${
+          money(prices[product.category][volume])
+        }</option>`
+      ).join("");
+
+    return `
+      <article class="product">
+        <div class="product-image">
+          <img src="${product.image}"
+            alt="${product.name}"
+            loading="lazy">
+          <div class="product-tag">${label} · ДЕМО</div>
+        </div>
+
+        <div class="product-info">
+          <div class="product-category">${label}</div>
+          <h3>${product.name}</h3>
+
+          <select id="volume-${product.id}"
+            onchange="updatePrice(${product.id})">
+            ${volumeOptions}
+          </select>
+
+          <div class="product-bottom">
+            <div class="product-price"
+              id="price-${product.id}">
+              ${money(prices[product.category][10])}
+            </div>
+
+            <button class="add-button"
+              onclick="addToCart(${product.id})">
+              В КОРЗИНУ +
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function updatePrice(id) {
+  const product = products.find(p => p.id === id);
+  const volume = Number(
+    document.getElementById("volume-" + id).value
+  );
+
+  document.getElementById("price-" + id).textContent =
+    money(prices[product.category][volume]);
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const volume = Number(
+    document.getElementById("volume-" + id).value
+  );
+  const price = prices[product.category][volume];
+
+  const existing = cart.find(item =>
+    item.id === id && item.volume === volume
+  );
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id,
+      name:product.name,
+      category:product.category,
+      volume,
+      price,
+      quantity:1
+    });
+  }
+
+  updateCart();
+  openCart();
+}
+
+function removeItem(index) {
+  cart.splice(index,1);
+  updateCart();
+}
+
+function updateCart() {
+  const count = cart.reduce(
+    (sum,item) => sum + item.quantity,0
+  );
+
+  const total = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,0
+  );
+
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = money(total);
+  document.getElementById("checkout").disabled = !cart.length;
+
+  document.getElementById("cartItems").innerHTML =
+    cart.length
+      ? cart.map((item,index) => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong>
+            <small>${item.volume} мл · ${item.quantity} шт.</small>
+            <small>${money(item.price * item.quantity)}</small>
+          </div>
+          <button class="remove"
+            onclick="removeItem(${index})">УДАЛИТЬ</button>
+        </div>
+      `).join("")
+      : '<p class="empty">Ваша корзина пока пуста</p>';
+}
+
+function openCart() {
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeCart() {
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function outsideClose(event) {
+  if (event.target.id === "overlay") closeCart();
+}
+
+function checkout() {
+  if (!cart.length) return;
+
+  alert(
+    "Это демонстрационная версия. " +
+    "Для приёма реальных заказов необходимо подключить Supabase."
+  );
+}
+
+renderProducts();
+updateCart();
+</script>
+
 </body>
 </html>
+
